@@ -7,6 +7,8 @@ There is PR in `money` gem, but it's awaiting for the review for too long.
 I'm going to release it as `money2` gem, so it'll be available on rubygems,
 and more developers can give it a try.
 
+Just change `gem 'money' -> gem 'money2'` in your Gemfile.
+
 Three main points:
 
 - It uses BigDecimal to store amounts. `Money.new(1.23, :usd)` or `Money.new('1.23', :usd)` instead of `Money.new(123, :usd)` or `Money.from_amount(1.23, :usd)`.
