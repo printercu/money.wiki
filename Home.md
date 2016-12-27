@@ -11,10 +11,12 @@ Just change `gem 'money' -> gem 'money2'` in your Gemfile.
 
 Three main points:
 
-- It uses BigDecimal to store amounts. `Money.new(1.23, :usd)` or `Money.new('1.23', :usd)` instead of `Money.new(123, :usd)` or `Money.from_amount(1.23, :usd)`.
+- It uses BigDecimal to store amounts. 
+More intuitive `Money.new(1.23, :usd)` or `Money.new('1.23', :usd)` instead of `Money.new(123, :usd)` or `Money.from_amount(1.23, :usd)`.
 This also allowed to remove a lot of conversion stuff all over the code.
-- Formatting stuff method is moved to `Formatter` object, which is improved a lot.
-This allows to plug-in custom formatters. For example, `#to_s` is implemented with separate formatter.
+- Formatting stuff is moved to `Formatter` object, which is improved a lot.
+This allows to implement and plug-in custom formatters. 
+For example, `#to_s` is implemented with separate formatter.
 - Simplified arithmetics. No more implicit conversions with edge-cases: 
 use `#to_d` to compare with numbers, and put numbers as a second argument for arithmetic operations.
 This allows to remove all the checks for edge-cases 
